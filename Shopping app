@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dress Shop</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      margin: 0;
+    }
+    header {
+      background: #ff4081;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 22px;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      width: 160px;
+      margin: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 5px gray;
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    button {
+      background: #ff4081;
+      color: white;
+      border: none;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+    }
+    #cart {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: white;
+      padding: 10px;
+      box-shadow: 0 -2px 5px gray;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>🛍 Dress Shopping</header>
+
+<div class="container">
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246">
+    <h4>Jeans</h4>
+    <p>₹800</p>
+    <button onclick="addToCart('Jeans',800)">Add</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03">
+    <h4>Kurti</h4>
+    <p>₹600</p>
+    <button onclick="addToCart('Kurti',600)">Add</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+    <h4>T-Shirt</h4>
+    <p>₹400</p>
+    <button onclick="addToCart('T-Shirt',400)">Add</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c">
+    <h4>Saree</h4>
+    <p>₹1200</p>
+    <button onclick="addToCart('Saree',1200)">Add</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0">
+    <h4>Shirt</h4>
+    <p>₹700</p>
+    <button onclick="addToCart('Shirt',700)">Add</button>
+  </div>
+
+</div>
+
+<div id="cart">
+  🛒 Items: <span id="count">0</span> |
+  Total: ₹<span id="total">0</span>
+  <button onclick="orderNow()">Order</button>
+</div>
+
+<script>
+let count = 0;
+let total = 0;
+
+function addToCart(item, price) {
+  count++;
+  total += price;
+
+  document.getElementById("count").innerText = count;
+  document.getElementById("total").innerText = total;
+}
+
+function orderNow() {
+  alert("Order Placed Successfully!");
+}
+</script>
+
+</body>
+</html>
